@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>موقعي الأول</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101a33;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      padding: 35px 15px;
+      background: #1d3159;
+    }
+
+    h1 {
+      color: #55d6e5;
+      font-size: 32px;
+    }
+
+    p {
+      color: #d5def1;
+    }
+
+    .container {
+      padding: 25px 15px;
+    }
+
+    .card {
+      background: #1d3159;
+      padding: 25px;
+      margin: 15px auto;
+      max-width: 350px;
+      border-radius: 15px;
+    }
+
+    button {
+      background: #3867e8;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Smart Hub</h1>
+    <p>كل أدواتك في مكان واحد</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>مرحباً بك في Smart Hub</h2>
+      <p>موقعنا الجديد قيد الإنشاء.</p>
+      <button onclick="alert('أهلاً بك في موقعنا!')">
+        ابدأ الآن
+      </button>
+    </div>
+
+  </div>
+
+</body>
+  
+<style>
+.ai-box {
+  background: #1d3159;
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 20px;
+  border-radius: 18px;
+  color: white;
+}
+.ai-box h2 {
+  color: #55d6e5;
+}
+#chat {
+  height: 260px;
+  overflow-y: auto;
+  background: #101a33;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 15px 0;
+  text-align: right;
+}
+.msg {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: #29436e;
+  overflow-wrap: anywhere;
+}
+.user-msg {
+  background: #3867e8;
+}
+.ai-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+.ai-box button {
+  margin-top: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+</style>
+
+<div class="ai-box">
+  <h2>🤖 Smart Hub AI</h2>
+  <p>مساعدك الذكي في مكان واحد</p>
+
+  <div id="chat">
+    <div class="msg">
+      أهلاً بك! اكتب سؤالك للبدء.
+    </div>
+  </div>
+
+  <input
+    class="ai-input"
+    id="question"
+    placeholder="اكتب سؤالك هنا..."
+  >
+
+  <button onclick="sendQuestion()">
+    إرسال السؤال
+  </button>
+</div>
+
+<script>
+function sendQuestion() {
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const user = document.createElement("div");
+  user.className = "msg user-msg";
+  user.textContent = question;
+  chat.appendChild(user);
+
+  const reply = document.createElement("div");
+  reply.className = "msg";
+  reply.textContent =
+    "تم استلام سؤالك. المساعد يحتاج إلى ربط نموذج ذكاء اصطناعي حقيقي حتى يتمكن من الإجابة.";
+
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</html>
